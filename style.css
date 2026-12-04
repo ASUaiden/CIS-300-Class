@@ -389,6 +389,7 @@ div.project-card {
 .card-link::after {
   content: "";
   position: absolute;
+  inset: 0;
 }
 
 .card-extra-link {
@@ -427,6 +428,32 @@ div.project-card {
 .projects-page .section-title {
   font-size: clamp(2rem, 5vw, 2.8rem);
   margin-bottom: 2rem;
+}
+
+/* ---------- Meet Me (video) page ---------- */
+.video-page {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+  text-align: center;
+}
+
+.video-page .section-title {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 2rem;
+}
+
+.video-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.video-wrapper video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #000;
 }
 
 .showcase-grid {
