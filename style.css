@@ -824,3 +824,264 @@ div.project-card {
     width: 100%;
   }
 }
+
+/* ---------- Experience page (scroll timeline) ---------- */
+.experience-page {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.experience-page .section-title {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 1rem;
+}
+
+.experience-lead {
+  margin: 0 0 3rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.timeline {
+  position: relative;
+  margin-bottom: 4rem;
+}
+
+/* The grey track and the coloured fill that grows as you scroll */
+.timeline::before,
+.timeline-progress {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+}
+
+.timeline::before {
+  background: var(--border);
+}
+
+.timeline-progress {
+  background: linear-gradient(var(--primary), var(--secondary));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Entries alternate left and right of the line */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 0 3rem 3rem 0;
+}
+
+.timeline-item:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 3rem 3rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Dot on the line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 1.9rem;
+  right: -10px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 4px solid var(--primary);
+}
+
+.timeline-item:nth-child(even)::before {
+  right: auto;
+  left: -10px;
+}
+
+.timeline-item.is-lead::before { border-color: var(--secondary); }
+.timeline-item.is-edu::before  { border-color: var(--accent); }
+
+.timeline-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(31, 20, 10, 0.12);
+}
+
+.is-lead .timeline-card { border-top-color: var(--secondary); }
+.is-edu .timeline-card  { border-top-color: var(--accent); }
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.timeline-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.is-lead .timeline-tag { color: var(--secondary); }
+.is-edu .timeline-tag  { color: var(--accent); }
+
+.timeline-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.timeline-org {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.timeline-points {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.timeline-points li + li {
+  margin-top: 0.45rem;
+}
+
+/* Skills / activities / projects after the timeline */
+.timeline-extras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.extras-block h2 {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.extras-block p {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+/* ---------- Scroll fade-in ----------
+   Only hidden when JS is running (the page adds .js to <html>),
+   so the content is never lost if scripts fail. */
+.js .timeline-item,
+.js .reveal {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .timeline-item {
+  transform: translateX(-40px);
+}
+
+.js .timeline-item:nth-child(even) {
+  transform: translateX(40px);
+}
+
+.js .reveal {
+  transform: translateY(30px);
+}
+
+.js .timeline-item::before {
+  transform: scale(0);
+  transition: transform 0.4s ease 0.35s;
+}
+
+.js .timeline-item.is-visible,
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js .timeline-item.is-visible::before {
+  transform: scale(1);
+}
+
+@media (max-width: 960px) {
+  .timeline-extras {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Single column: line on the left */
+@media (max-width: 720px) {
+  .timeline::before,
+  .timeline-progress {
+    left: 10px;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 2rem 2.75rem;
+  }
+
+  .timeline-item::before,
+  .timeline-item:nth-child(even)::before {
+    left: 0;
+    right: auto;
+  }
+
+  .js .timeline-item,
+  .js .timeline-item:nth-child(even) {
+    transform: translateY(30px);
+  }
+
+  .timeline-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .timeline-extras {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Kept last so it wins over the mobile rules above */
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the fade, drop the movement */
+  .js .timeline-item,
+  .js .timeline-item:nth-child(even),
+  .js .reveal,
+  .js .timeline-item::before {
+    transform: none;
+  }
+  .timeline-progress {
+    display: none;
+  }
+}
