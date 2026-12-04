@@ -430,6 +430,52 @@ div.project-card {
   margin-bottom: 2rem;
 }
 
+/* ---------- Projects summary table ---------- */
+.project-summary {
+  padding-bottom: 5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.project-table caption {
+  caption-side: top;
+  padding: 1rem 1.25rem 0.5rem;
+  text-align: left;
+  color: var(--muted);
+}
+
+.project-table th,
+.project-table td {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-table th {
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--background);
+}
+
+.project-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.project-table tbody tr:hover {
+  background: var(--background);
+}
+
 /* ---------- Meet Me (video) page ---------- */
 .video-page {
   padding-top: 4rem;
