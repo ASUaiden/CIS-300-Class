@@ -8,8 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <!-- Lets the CSS hide timeline entries until they scroll in. Without JS everything just shows. -->
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js"></script>
 </head>
 <body>
 
@@ -35,7 +34,7 @@
   <main>
     <section class="container experience-page">
       <h1 class="section-title">Experience.</h1>
-      <p class="experience-lead">Where I've worked, led and studied, most recent first. Scroll down to see each step.</p>
+      <p class="experience-lead">Where I've worked, led and studied, with the most recent first. Scroll down to see each step.</p>
 
       <!-- To add an entry: copy one <li class="timeline-item"> block.
            Use class "is-pro" for professional roles, "is-lead" for leadership, "is-edu" for education. -->
@@ -71,7 +70,7 @@
 
         <li class="timeline-item is-lead">
           <article class="timeline-card">
-            <p class="timeline-meta"><span class="timeline-tag">Leadership</span> Oct 2025 – Present</p>
+            <p class="timeline-meta"><span class="timeline-tag">Leadership</span> Oct 2025 – Nov 2026</p>
             <h2>Treasurer</h2>
             <p class="timeline-org">Sigma Pi Fraternity · Beta-Kappa Chapter</p>
             <ul class="timeline-points">
@@ -119,22 +118,22 @@
             <li>SQL</li>
             <li>C++</li>
             <li>HTML</li>
+            <li>CSS</li>
             <li>JavaScript</li>
             <li>GitHub</li>
             <li>Claude Code</li>
-            <li>Bloomberg</li>
-            <li>FactSet</li>
             <li>Addepar</li>
           </ul>
         </div>
         <div class="extras-block">
           <h2>Activities &amp; Certifications</h2>
-          <p>ASU Pickleball Team (Social Chair) · Sigma Pi Fraternity</p>
+          <p>ASU Pickleball Team (Social Chair)</p>
+          <p>Sigma Pi Fraternity</p>
           <p>ASU AI Literacy Course</p>
         </div>
         <div class="extras-block">
           <h2>Projects</h2>
-          <p>GoAround.fun, an airport-guessing web game with a 306-airport pool, plus more I've built on my own.</p>
+          <p>I've built many project, and am not stopping soon</p>
           <a href="projects.html" class="text-link">See all projects &rarr;</a>
         </div>
       </div>
@@ -156,51 +155,5 @@
     </div>
   </footer>
 
-  <script>
-    // Footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Mobile nav toggle
-    const navToggle = document.querySelector(".nav-toggle");
-    const mainNav = document.querySelector(".main-nav");
-    navToggle.addEventListener("click", () => {
-      const open = mainNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", open);
-    });
-
-    // Fade each timeline entry in as it scrolls into view
-    const revealItems = document.querySelectorAll(".timeline-item, .reveal");
-    const observer = new IntersectionObserver((entries) => {
-      // If several arrive together (e.g. on first load), show them one after another
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach((entry, i) => {
-          entry.target.style.transitionDelay = `${i * 150}ms`;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-    }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
-    revealItems.forEach((item) => observer.observe(item));
-
-    // Fill the timeline line as you scroll down it
-    const timeline = document.querySelector(".timeline");
-    const progress = document.querySelector(".timeline-progress");
-    let ticking = false;
-    function updateProgress() {
-      const rect = timeline.getBoundingClientRect();
-      const reached = window.innerHeight * 0.6 - rect.top;
-      const amount = Math.min(Math.max(reached / rect.height, 0), 1);
-      progress.style.transform = `scaleY(${amount})`;
-      ticking = false;
-    }
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        requestAnimationFrame(updateProgress);
-        ticking = true;
-      }
-    }, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    updateProgress();
-  </script>
 </body>
 </html>
